@@ -1,16 +1,29 @@
 <template>
-  <div class="container">
-    <div class="card">
-      <h1>{{ title }}</h1>
-      <p>{{ description }}</p>
+  <div id="app">
+    <NavbarComp />
+    <main class="main-content">
+      <MainComp />
 
-      <button class="btn" @click="readMore">Read More</button>
-    </div>
+      <div class="container">
+        <div class="card">
+          <h1>{{ title }}</h1>
+          <p>{{ description }}</p>
+          <button class="btn" @click="readMore">Read More</button>
+        </div>
+      </div>
+    </main>
   </div>
 </template>
 
 <script>
+import MainComp from './components/MainComp.vue';
+import NavbarComp from './components/NavbarComp.vue';
+
 export default {
+  components: {
+    MainComp,
+    NavbarComp
+  },
   data() {
     return {
       title: "Hello World!",
@@ -25,18 +38,36 @@ export default {
 };
 </script>
 
-<style scoped>
-/* Page container */
+<style>
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar fix */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* Push content below navbar */
+.main-content {
+  margin-top: 80px; /* matches navbar height */
+}
+
+/* Container & Card styles */
 .container {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: calc(100vh - 80px); /* subtract navbar height */
   background: linear-gradient(135deg, #a18cd1, #fbc2eb);
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  padding: 40px 20px;
 }
 
-/* Card */
 .card {
   background: white;
   border-radius: 12px;
@@ -52,14 +83,13 @@ export default {
   transform: translateY(-5px);
 }
 
-/* Heading */
+/* Text styles */
 h1 {
   color: #6a11cb;
   font-size: 28px;
   margin-bottom: 15px;
 }
 
-/* Description */
 p {
   color: #444;
   font-size: 16px;
