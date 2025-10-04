@@ -1,116 +1,77 @@
 <template>
-  <div id="app">
+  <div id="app" :class="theme">
+    <!-- Navbar -->
     <NavbarComp />
-    <main class="main-content">
-      <MainComp />
 
-      <div class="container">
-        <div class="card">
-          <h1>{{ title }}</h1>
-          <p>{{ description }}</p>
-          <button class="btn" @click="readMore">Read More</button>
-        </div>
-      </div>
+    <!-- Theme Switcher -->
+    <div class="theme-switcher">
+      <label for="theme">Choose Theme:</label>
+      <select v-model="theme" id="theme">
+        <option value="purple-theme">Purple</option>
+        <option value="blue-theme">Blue</option>
+        <option value="green-theme">Green</option>
+        <option value="dark-theme">Dark</option>
+      </select>
+    </div>
+
+    <!-- Main Page Content -->
+    <main class="main-content">
+      <!-- Router injects Home/About/Services/Contact -->
+      <router-view />
     </main>
   </div>
 </template>
 
 <script>
-import MainComp from './components/MainComp.vue';
-import NavbarComp from './components/NavbarComp.vue';
+import NavbarComp from './components/NavbarComp.vue'
 
 export default {
-  components: {
-    MainComp,
-    NavbarComp
-  },
+  components: { NavbarComp },
   data() {
     return {
-      title: "Hello World!",
-      description: "This is my first Vue.js app!"
-    }
-  },
-  methods: {
-    readMore() {
-      alert("You clicked the button!");
+      theme: "purple-theme" // default theme
     }
   }
-};
+}
 </script>
 
 <style>
-body {
-  margin: 0;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-}
-
-/* Navbar fix */
-.navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 1000;
-}
-
-/* Push content below navbar */
 .main-content {
-  margin-top: 80px; /* matches navbar height */
+  margin-top: 80px; /* keep offset for navbar */
+  padding: 20px;
 }
 
-/* Container & Card styles */
-.container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: calc(100vh - 80px); /* subtract navbar height */
-  background: linear-gradient(135deg, #a18cd1, #fbc2eb);
-  padding: 40px 20px;
-}
-
-.card {
-  background: white;
-  border-radius: 12px;
-  padding: 30px 40px;
+/* Theme Switcher */
+.theme-switcher {
   text-align: center;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-  max-width: 400px;
-  width: 90%;
-  transition: transform 0.2s ease;
+  margin: 10px 0 20px;
 }
 
-.card:hover {
-  transform: translateY(-5px);
-}
-
-/* Text styles */
-h1 {
-  color: #6a11cb;
-  font-size: 28px;
-  margin-bottom: 15px;
-}
-
-p {
-  color: #444;
-  font-size: 16px;
-  margin-bottom: 25px;
-}
-
-/* Button */
-.btn {
-  background: #6a11cb;
-  color: #fff;
-  padding: 12px 25px;
-  border: none;
+.theme-switcher select {
+  padding: 6px 12px;
   border-radius: 8px;
-  cursor: pointer;
-  font-size: 16px;
-  font-weight: 600;
-  transition: background 0.3s ease, transform 0.2s ease;
+  border: 2px solid currentColor;
+  font-size: 14px;
 }
 
-.btn:hover {
-  background: #2575fc;
-  transform: scale(1.05);
+/* Global Themes */
+.purple-theme {
+  color: #4a148c;
+  background: #f3e5f5;
+}
+
+.blue-theme {
+  color: #0d47a1;
+  background: #e3f2fd;
+}
+
+.green-theme {
+  color: #1b5e20;
+  background: #e8f5e9;
+}
+
+.dark-theme {
+  color: #fff;
+  background: #121212;
 }
 </style>
